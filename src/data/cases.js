@@ -143,7 +143,7 @@ export const CASES = [
       zones: [
         { id: 'center', label: 'Central necrosis', x: 46, y: 52, finding: 'Central caseous necrosis — an amorphous, cheese-like (caseous) debris with no preserved cellular architecture. This central necrosis is what separates a caseating from a noncaseating granuloma.' },
         { id: 'histiocytes', label: 'Epithelioid rim', x: 26, y: 48, finding: 'A rim of epithelioid histiocytes — macrophages with abundant pink (eosinophilic) cytoplasm, packed tightly around the necrotic center.' },
-        { id: 'giant-cells', label: 'Giant cells', x: 68, y: 36, finding: 'Multinucleated giant cells, formed by fusion of epithelioid histiocytes — a hallmark of granulomatous inflammation, driven by IFN-γ from TH1 cells.' },
+        { id: 'giant-cells', label: 'Giant cells', x: 65.9, y: 39.3, finding: 'Multinucleated giant cells, formed by fusion of epithelioid histiocytes — a hallmark of granulomatous inflammation, driven by IFN-γ from TH1 cells.' },
         { id: 'lymphocyte-rim', label: 'Lymphocyte cuff', x: 88, y: 34, finding: 'An outer rim of lymphocytes and a few plasma cells — the adaptive immune infiltrate that distinguishes this as chronic, not acute, inflammation. No sheets of neutrophils anywhere in this field.' },
       ],
     },
