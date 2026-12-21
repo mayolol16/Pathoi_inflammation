@@ -1,0 +1,9 @@
+[
+  {
+    "AllowedOrigins": ["https://mayolol16.github.io", "http://localhost:5173"],
+    "AllowedMethods": ["GET", "HEAD"],
+    "AllowedHeaders": ["*"],
+    "ExposeHeaders": ["ETag", "Content-Length"],
+    "MaxAgeSeconds": 86400
+  }
+]

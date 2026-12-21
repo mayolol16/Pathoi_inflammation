@@ -3,6 +3,7 @@ import { createStudentController } from './views/studentView.js';
 import { createInstructorController } from './views/instructorView.js';
 import { createTakeHomeController } from './views/takeHomeView.js';
 import { preloadCatalogImages } from './data/mediaCatalog.js';
+import { createWsiTestController } from './views/wsiTestView.js';
 import { openTutorDrawer } from './components/tutorDrawer.js';
 import { isLiveAIConfigured } from './services/aiTutor.js';
 import { getTheme, setTheme } from './services/storage.js';
@@ -19,6 +20,7 @@ preloadCatalogImages();
 function parseHash() {
   const raw = window.location.hash || '#/';
   const path = raw.replace(/^#/, '');
+  if (path.startsWith('/wsi-test')) return { route: 'wsi-test' };
   if (path.startsWith('/take-home') || path.startsWith('/step1')) return { route: 'take-home' };
   if (path.startsWith('/instructor')) return { route: 'instructor', tab: 'classroom' };
   if (path.startsWith('/analytics')) return { route: 'instructor', tab: 'analytics' };
@@ -107,6 +109,8 @@ function syncRoute() {
     activeRoute = parsed.route;
     if (parsed.route === 'instructor') {
       activeController = createInstructorController(rerenderView, parsed.tab);
+    } else if (parsed.route === 'wsi-test') {
+      activeController = createWsiTestController();
     } else if (parsed.route === 'take-home') {
       activeController = createTakeHomeController(rerenderView);
     } else {
