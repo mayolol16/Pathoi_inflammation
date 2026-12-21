@@ -4,3 +4,13 @@ dist
 .env.local
 *.local
 .DS_Store
+
+# Whole-slide imaging: raw slides and generated tiles never go in git
+wsi-raw/
+wsi-local/
+public/wsi-test/
+*.svs
+*.ndpi
+*.scn
+*.tif
+*.tiff
