@@ -41,6 +41,8 @@ jobs:
           VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
           VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
           VITE_INSTRUCTOR_PASSCODE: ${{ secrets.VITE_INSTRUCTOR_PASSCODE }}
+          # Public base URL of the WSI tile host (e.g. https://imc530-wsi-trial.pages.dev). Repo *variable*, not a secret.
+          VITE_WSI_BASE: ${{ vars.VITE_WSI_BASE }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
