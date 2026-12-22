@@ -1,13 +1,16 @@
-# Trial: host the Appendicitis WSI tiles on Cloudflare Pages (free, no R2)
+# Trial: host the WSI tiles on Cloudflare Pages (free, no R2)
 
-Goal: put the pre-tiled 20x Appendicitis slide at a public URL so the live GitHub Pages site can load it at
-`https://mayolol16.github.io/Pathoi_inflammation/#/wsi-test`. This is a **trial** host for one slide.
+Goal: put the pre-tiled slides (Appendicitis 20x and Salad Slide 2 40x) at a public URL so the live GitHub Pages site can load it at
+`https://mayolol16.github.io/Pathoi_inflammation/#/wsi-test`. This is a **trial** host for two slides.
 Everything the GitHub side needs is already in the repo (see "What is already done").
 
 Facts checked against Cloudflare docs: Pages free plan allows 20,000 files per site and 25 MiB per file; static requests and
 bandwidth are advertised as unlimited (fair-use for websites); Pages already sends `Access-Control-Allow-Origin: *` on static
 assets. Not confirmed: that sign-up never asks for a card (marketing says no card for Pages/Workers; R2 does ask).
-Only the 20x Appendicitis slide fits (4,820 files, 193 MB). The 40x Salad slide has 49,493 files and does NOT fit.
+Appendicitis (512 px tiles) is 4,820 files / 193 MB. Salad at 512 px tiles is 49,493 files and does NOT fit the 20,000-file limit,
+so Salad is re-tiled with **1024 px tiles** (12,407 files / 1.3 GB). Both together are 17,228 files, under the limit (about 2,800 spare).
+Re-tile Salad with: `python scripts/svs_to_dzi.py wsi-raw/salad2.svs wsi-local/t1024 salad2 --tile 1024 --q 75 --workers 8` (about 7 minutes).
+Stage it next to Appendicitis: `mkdir -p wsi-local/pages-site/slides/salad2 && cp wsi-local/t1024/salad2.dzi wsi-local/pages-site/slides/salad2/ && cp -R wsi-local/t1024/salad2_files wsi-local/pages-site/slides/salad2/`.
 
 ## Rules (for a human or an LLM agent doing this)
 - Never commit slides, tiles, `wsi-local/`, `wsi-raw/`, API tokens, or `.env.local`.
@@ -61,14 +64,15 @@ Without the variable, the deployed `#/wsi-test` page shows "No tile host is conf
 Open `https://mayolol16.github.io/Pathoi_inflammation/#/wsi-test`. Expected:
 - Appendicitis slide appears, pans and zooms smoothly; the minimap shows; readout reaches 2.00x.
 - Browser dev tools > Network: tiles load from the `pages.dev` host with status 200, no CORS errors.
-- The **Salad Slide 2** button will show "Failed to load" - expected, that slide is not hosted in this trial.
+- The **Salad Slide 2** button loads the 40x slide (it has the same host and CORS rules).
 Do not mark this done until you have seen tiles load on the live `github.io` URL, not just on localhost.
 
 ## Troubleshooting
 - Blank viewer, CORS error in console: re-run the Step 3 `curl` with the Origin header; confirm `_headers` was in the uploaded folder.
 - 404 on tiles: the base must be the site root; files must be at `$BASE/slides/appendicitis/...`.
 - Page still says "No tile host is configured": the variable is unset or the deploy ran before it was set; re-run the workflow.
-- Deploy rejected for file count: the site must stay under 20,000 files; do not add the Salad slide.
+- Deploy rejected for file count: the whole site must stay under 20,000 files. Use 1024 px tiles for large slides; a third slide of Salad's size would not fit in the same project.
+- Right after a deploy, some URLs can return 404 for up to a few minutes (propagation). Wait and retry before assuming files are missing. Do not hammer the host with dozens of parallel requests when checking.
 
 ## What is already done in the repo
 - Viewer and `#/wsi-test` route, `VITE_WSI_BASE` config (`src/config/wsi.js`), workflow wiring, and a friendly message when unset.
